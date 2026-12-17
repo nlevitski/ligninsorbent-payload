@@ -1,0 +1,28 @@
+name: ligninsorbent-payload
+services:
+  site:
+    image: ligninsorbent-payload:${RELEASE:-local}
+    build:
+      context: .
+      additional_contexts:
+        snapshot: .build
+      args:
+        CONTENT_REV: ${CONTENT_REV:-local}
+        GA_ID: ${GA_ID:-}
+        GTM_ID: ${GTM_ID:-}
+        YM_ID: ${YM_ID:-}
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    ports:
+      - "127.0.0.1:18082:3000"
+    volumes:
+      - ./data:/app/data
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/globals/settings').then(r=>process.exit(r.ok?0:1))"]
+      interval: 20s
+      timeout: 10s
+      retries: 4
+      start_period: 30s

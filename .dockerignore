@@ -1,0 +1,17 @@
+*
+!package.json
+!bun.lock
+!next.config.mjs
+!postcss.config.mjs
+!tsconfig.json
+!uno*
+!src
+!src/**
+!public
+!public/**
+!docs/
+docs/*
+!docs/ru-pages.json
+!scripts/
+scripts/*
+!scripts/*.test.mjs

@@ -1,0 +1,44 @@
+{
+  "seo": 26,
+  "pagination": [
+    10,
+    9,
+    3
+  ],
+  "articles": 23,
+  "listed": 22,
+  "teasers": 7,
+  "media": 25,
+  "headings": 56,
+  "lists": 31,
+  "links": 15,
+  "slugs": [
+    "plastic",
+    "asphalt2",
+    "sorbent",
+    "application",
+    "hydrolyzedlignin",
+    "bioplastic",
+    "pellets",
+    "medicine",
+    "agriculture",
+    "ligninsoil",
+    "ligninfertilizer",
+    "burnoutagent",
+    "glue",
+    "battery",
+    "ligninplastic",
+    "asphalt",
+    "3dprintingmaterial",
+    "graphene",
+    "color",
+    "activatedcarbon",
+    "glue2",
+    "glue3",
+    "sunscreen"
+  ],
+  "about": {
+    "blocks": 14,
+    "links": 3
+  }
+}

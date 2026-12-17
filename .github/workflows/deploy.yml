@@ -1,0 +1,59 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ligninsorbent-preview
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate deployment scripts
+        run: |
+          bash -n scripts/deploy.sh
+          git diff --check
+      - name: Upload source and deploy with Compose
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
+          HOST: ${{ secrets.VPS_HOST }}
+          LOGIN: ${{ secrets.VPS_USER }}
+          DEST: ${{ secrets.VPS_PATH }}
+        run: |
+          set -euo pipefail
+          [[ "$DEST" == /opt/ligninsorbent-payload || "$DEST" == /opt/ligninsorbent-payload/ ]]
+          [[ "$HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ && "$LOGIN" =~ ^[a-z_][a-z0-9_-]*$ ]]
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/id_deploy
+          unset SSH_KEY
+          echo "$HOST ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMlsVRo2cQFmX8Jzll8l5iag1MTtBpecFM3pE2TAC8i1" > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<CONFIG
+          Host deploy
+            HostName $HOST
+            User $LOGIN
+            IdentityFile ~/.ssh/id_deploy
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+            BatchMode yes
+            ServerAliveInterval 20
+          CONFIG
+          ssh deploy "test -s '$DEST/data/payload.db' && test -s '$DEST/.env'"
+          rsync -az --delete src public scripts "deploy:$DEST/"
+          rsync -az Dockerfile docker-compose.yml .dockerignore package.json bun.lock *.mjs *.cjs tsconfig.json "deploy:$DEST/"
+          rsync -az docs/ru-pages.json "deploy:$DEST/docs/"
+          ssh deploy "cd '$DEST' && bash scripts/deploy.sh"
+      - name: Verify HTTPS
+        run: |
+          curl --fail --silent --show-error --retry 4 https://new.ligninsorbent.ru/policy -o /dev/null
