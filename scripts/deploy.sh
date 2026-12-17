@@ -22,11 +22,12 @@ if not dst.execute("SELECT COUNT(*) FROM users").fetchone()[0]:
 dst.close()
 PY
 export RELEASE=local
-docker compose build site
+# Pin the running image before BuildKit replaces the local tag.
 old=$(docker compose ps -q site)
 if [[ -n "$old" ]]; then
   docker tag "$(docker inspect -f '{{.Image}}' "$old")" ligninsorbent-payload:previous
 fi
+docker compose build site
 if docker compose up -d --no-build --wait --wait-timeout 150 site &&
     curl -fsS http://127.0.0.1:18082/ >/dev/null &&
     curl -fsS http://127.0.0.1:18082/policy >/dev/null; then
