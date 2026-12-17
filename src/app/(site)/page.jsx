@@ -150,7 +150,14 @@ export default async function Home() {
 					</div>
 					<MapBlock />
 					<div className="flex justify-between py-8 text-sm">
-						<span>© {c.company}</span>
+						<span>
+							©{' '}
+							{new Intl.DateTimeFormat('ru-RU', {
+								year: 'numeric',
+								timeZone: 'Europe/Moscow',
+							}).format(new Date())}{' '}
+							{c.company}
+						</span>
 						<a href="/sitemap">Карта сайта</a>
 					</div>
 				</div>
