@@ -4,7 +4,7 @@ export const analytics = {
 	ga: /^G-[A-Z0-9]+$/.test(GA_ID) ? GA_ID : null,
 	gtm: /^GTM-[A-Z0-9]+$/.test(GTM_ID) ? GTM_ID : null,
 	ym: /^[1-9]\d*$/.test(YM_ID) ? YM_ID : null,
-	preview: process.env.NODE_ENV === 'development',
+	preview: process.env.NODE_ENV === 'development' || process.env.ANALYTICS_PREVIEW === '1',
 }
 if (analytics.ga) analytics.gtm = null
 export function Privacy() {

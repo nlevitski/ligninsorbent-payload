@@ -10,6 +10,7 @@ services:
         CONTENT_REV: ${CONTENT_REV:-local}
         GA_ID: ${GA_ID:-}
         GTM_ID: ${GTM_ID:-}
+        ANALYTICS_PREVIEW: ${ANALYTICS_PREVIEW:-0}
         YM_ID: ${YM_ID:-}
     restart: unless-stopped
     init: true

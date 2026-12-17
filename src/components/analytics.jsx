@@ -2,8 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Script from 'next/script'
 
-const key = 'ligninsorbent.analytics.v1'
-function read() {
+function read(key) {
 	try {
 		return localStorage.getItem(key)
 	} catch {
@@ -16,11 +15,13 @@ export default function Analytics({ gtm, ga, ym, preview }) {
 	const [allowed, setAllowed] = useState(false)
 	const active = useRef(false)
 	const panel = useRef(null)
-	const enabled = Boolean(gtm || ga || ym || preview)
+	const configured = Boolean(gtm || ga || ym)
+	const enabled = configured || preview
+	const key = configured ? 'ligninsorbent.analytics.v1' : 'ligninsorbent.analytics.preview.v1'
 	useEffect(() => {
 		if (!enabled) return
 		function sync() {
-			const stored = read()
+			const stored = read(key)
 			if (active.current && stored !== 'yes') return location.reload()
 			active.current = stored === 'yes'
 			setAllowed(active.current)
@@ -42,7 +43,7 @@ export default function Analytics({ gtm, ga, ym, preview }) {
 			window.removeEventListener('pageshow', sync)
 			window.removeEventListener('analytics-settings', settings)
 		}
-	}, [enabled])
+	}, [enabled, key])
 	function decide(yes) {
 		try {
 			localStorage.setItem(key, yes ? 'yes' : 'no')

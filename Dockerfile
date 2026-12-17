@@ -11,6 +11,7 @@ ARG CONTENT_REV
 ARG GA_ID
 ARG GTM_ID
 ARG YM_ID
+ARG ANALYTICS_PREVIEW
 RUN --mount=type=bind,from=snapshot,target=/snapshot --mount=type=tmpfs,target=/app/data \
     test -n "$CONTENT_REV" && cp /snapshot/snapshot.db data/payload.db && \
     PAYLOAD_SECRET="$(node -p "crypto.randomUUID()")" bun run build && rm -rf .next/cache
