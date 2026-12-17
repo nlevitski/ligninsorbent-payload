@@ -1307,3 +1307,32 @@ textarea + .typed {
 			opacity 0.18s;
 	}
 }
+
+.site-index {
+	margin: 44px 0;
+	border-bottom: var(--line);
+}
+.site-index a {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 18px;
+	border-top: var(--line);
+	padding: clamp(22px, 3vw, 36px) 0;
+}
+.site-index h2 {
+	max-width: 980px;
+	font-size: clamp(22px, 2.2vw, 32px);
+	line-height: 1.17;
+}
+.site-index p {
+	max-width: 840px;
+	font-size: clamp(17px, 1.4vw, 20px);
+	font-weight: 400;
+	line-height: 1.42;
+	color: var(--grey);
+	margin-top: 12px;
+}
+.site-index a:is(:hover, :focus-visible) .arrow {
+	color: var(--accent);
+}
