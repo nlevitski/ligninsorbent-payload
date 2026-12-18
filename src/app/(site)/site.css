@@ -1336,3 +1336,34 @@ textarea + .typed {
 .site-index a:is(:hover, :focus-visible) .arrow {
 	color: var(--accent);
 }
+
+.article-table {
+	overflow-x: auto;
+	margin: 1.5em 0;
+	border: var(--line);
+	border-radius: 12px;
+}
+.article-table table {
+	width: 100%;
+	min-width: 610px;
+	border-collapse: collapse;
+	font-size: clamp(16px, 1.35vw, 19px);
+	line-height: 1.4;
+	overflow-wrap: normal;
+}
+.article-table :is(th, td) {
+	padding: 16px;
+	text-align: left;
+	vertical-align: top;
+}
+.article-table th {
+	background: var(--ink);
+	color: var(--paper);
+	font-weight: 600;
+}
+.article-table tr + tr {
+	border-top: var(--line);
+}
+.article-table tbody tr:nth-child(even) {
+	background: #eaeae1;
+}

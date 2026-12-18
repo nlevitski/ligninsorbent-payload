@@ -1,3 +1,4 @@
+import { ArticleTable, withArticleTables } from '@/components/article-table'
 import { article, index, meta, origin } from '@/data'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { notFound } from 'next/navigation'
@@ -28,6 +29,7 @@ export default async function Page({ params }) {
 		))
 	const converters = ({ defaultConverters }) => ({
 		...defaultConverters,
+		articleTable: ArticleTable,
 		heading: ({ node, nodesToJSX }) => {
 			const Tag = /^h[2-6]$/.test(node.tag) ? node.tag : 'h2'
 			return <Tag id={'part-' + headings.indexOf(node)}>{nodesToJSX({ nodes: node.children })}</Tag>
@@ -85,7 +87,7 @@ export default async function Page({ params }) {
 					<article>
 						{a.subtitle && <h2>{a.subtitle}</h2>}
 						{a.mission && <strong>{a.mission}</strong>}
-						<RichText data={a.content} converters={converters} />
+						<RichText data={withArticleTables(a.content)} converters={converters} />
 						<Button>Запросить цену</Button>
 					</article>
 				</div>
